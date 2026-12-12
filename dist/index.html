@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#182a24">
+  <title>Casa Milano · Catálogo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/qrcode.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="wordmark">CASA <strong>MILANO</strong><small>CATÁLOGO DE MÓVEIS</small></div>
+      <nav aria-label="Painel" id="navigation" hidden>
+        <a href="./" data-nav="catalog">Móveis</a>
+        <a href="?etiquetas" data-nav="labels">Etiquetas</a>
+      </nav>
+      <button type="button" id="sign-out" class="plain light" hidden>Sair</button>
+    </div>
+  </header>
+  <main id="app" class="frame"><p class="status" role="status">Carregando…</p></main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="furniture-form">
+      <div class="dialog-heading">
+        <h2 id="editor-title">Cadastrar móvel</h2>
+        <button type="button" id="close-editor" class="plain" aria-label="Fechar">✕</button>
+      </div>
+      <div class="fields">
+        <label class="full"><span>Nome do móvel <span class="required">*</span></span><input name="name" required maxlength="120" placeholder="Ex. Sofá de três lugares"></label>
+        <label class="full"><span>Código da etiqueta QR <span class="required">*</span></span><input name="slot" list="available-slots" required maxlength="500" autocomplete="off" spellcheck="false" placeholder="Ex. MIL-001"><small id="slot-hint">Digite o código impresso ou cole o link do QR.</small></label>
+        <datalist id="available-slots"></datalist>
+        <label>Tipo de móvel<input name="category" list="furniture-types" maxlength="60" placeholder="Ex. Mesa"></label>
+        <datalist id="furniture-types">
+          <option value="Mesa"></option><option value="Sofá"></option><option value="Cadeira"></option>
+          <option value="Poltrona"></option><option value="Aparador"></option><option value="Cama"></option>
+          <option value="Estante"></option><option value="Rack"></option>
+        </datalist>
+        <label>Fábrica<input name="factory" maxlength="120" placeholder="Nome do fabricante"></label>
+        <label>Modelo / catálogo<input name="model" maxlength="120" placeholder="Referência do móvel"></label>
+        <label>Medidas<input name="size" maxlength="160" placeholder="Ex. 220 × 95 × 85 cm"></label>
+        <label>Código<input name="price_code" inputmode="numeric" pattern="[0-9]{7,16}" maxlength="16" placeholder="Ex. 2026350070"></label>
+        <label class="full">Foto principal<input type="file" name="cover" accept="image/jpeg,image/png,image/webp,image/avif"><small id="cover-status">Opcional. Você pode adicionar depois.</small></label>
+        <fieldset class="full">
+          <legend>Fotos adicionais</legend>
+          <div id="gallery"></div>
+          <label>Adicionar fotos<input type="file" name="gallery" accept="image/jpeg,image/png,image/webp,image/avif" multiple><small>Até três fotos adicionais da peça.</small></label>
+        </fieldset>
+        <fieldset class="full">
+          <legend>Cores disponíveis</legend>
+          <div id="variants"></div>
+          <button type="button" id="add-variant" class="secondary">+ Adicionar cor</button>
+          <small class="field-help">Adicione a foto daquela cor para trocar a imagem ao tocar na bolinha.</small>
+        </fieldset>
+        <label class="full">Outras informações<textarea name="notes" maxlength="1200" rows="4" placeholder="Ex. Material, acabamento ou detalhes da peça"></textarea></label>
+      </div>
+      <p class="form-status" role="alert" id="editor-status"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-editor" class="secondary">Cancelar</button>
+        <button type="submit" class="primary">Salvar ficha</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
